@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmberNest Store | Secure Checkout</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      padding: 4rem 0;
+      align-items: start;
+    }
+    .checkout-form-box {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+    }
+    .checkout-step-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: var(--brand);
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .checkout-field {
+      margin-bottom: 1.5rem;
+    }
+    .checkout-field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .checkout-field input {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .checkout-field input:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(90, 107, 255, 0.1);
+    }
+    .summary-box {
+      background: #f1f5f9;
+      border-radius: 24px;
+      padding: 2rem;
+      position: sticky;
+      top: 100px;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #cbd5e1;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+    .place-order-btn {
+      width: 100%;
+      margin-top: 2rem;
+      padding: 1.25rem;
+      font-size: 1.1rem;
+    }
+    @media (max-width: 900px) {
+      .checkout-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-nav">
+        <a href="index.html" class="brand-lockup header-brand">
+          <div class="logo-mark" aria-hidden="true">AN</div>
+          <div class="brand-text compact-brand">
+            <h1>AmberNest</h1>
+          </div>
+        </a>
+        <div style="flex-grow: 1;"></div>
+        <a href="index.html" class="header-action-btn secondary-btn" style="text-decoration: none;">Back to Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="checkout-layout">
+      <section class="checkout-form-box">
+        <div class="checkout-step-title">
+          <div class="step-num">1</div>
+          <h2>Shipping Information</h2>
+        </div>
+        <form id="checkout-form">
+          <div class="form-group-row">
+            <div class="checkout-field">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" placeholder="John" required>
+            </div>
+            <div class="checkout-field">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" placeholder="Doe" required>
+            </div>
+          </div>
+          <div class="checkout-field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required>
+          </div>
+          <div class="checkout-field">
+            <label for="address">Shipping Address</label>
+            <input type="text" id="address" placeholder="123 Street Name, City" required>
+          </div>
+          
+          <div class="checkout-step-title" style="margin-top: 3rem;">
+            <div class="step-num">2</div>
+            <h2>Payment Details</h2>
+          </div>
+          <div class="checkout-field">
+            <label for="card-num">Card Number</label>
+            <input type="text" id="card-num" placeholder="XXXX XXXX XXXX XXXX" required>
+          </div>
+          <div class="form-group-row">
+            <div class="checkout-field">
+              <label for="expiry">Expiry Date</label>
+              <input type="text" id="expiry" placeholder="MM/YY" required>
+            </div>
+            <div class="checkout-field">
+              <label for="cvv">CVV</label>
+              <input type="password" id="cvv" placeholder="***" maxlength="3" required>
+            </div>
+          </div>
+          <button type="submit" class="header-action-btn primary-btn place-order-btn">Complete Purchase</button>
+        </form>
+      </section>
+
+      <aside class="summary-box">
+        <h3>Order Summary</h3>
+        <div id="checkout-items-list" style="margin-top: 1.5rem;">
+          <!-- Items will be injected here -->
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="checkout-total-price">$0.00</span>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--muted); text-align: center;">Secure 256-bit SSL Encrypted Payment</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-mark footer-logo" aria-hidden="true">AN</div>
+          <div>
+            <h3>AmberNest Secure</h3>
+            <p>Your transactions are protected by industry-standard security protocols.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Checkout Page Specific Logic
+    function renderCheckoutSummary() {
+      const cart = getSavedCartItems();
+      const listContainer = document.getElementById('checkout-items-list');
+      const totalDisplay = document.getElementById('checkout-total-price');
+      
+      if (cart.length === 0) {
+        listContainer.innerHTML = '<p>Your bag is empty.</p>';
+        totalDisplay.textContent = '$0.00';
+        return;
+      }
+
+      let total = 0;
+      let html = '';
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        html += `
+          <div class="summary-item">
+            <span>${item.name} (x${item.quantity})</span>
+            <strong>$${(item.price * item.quantity).toFixed(2)}</strong>
+          </div>
+        `;
+      });
+      
+      listContainer.innerHTML = html;
+      totalDisplay.textContent = `$${total.toFixed(2)}`;
+    }
+
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const cart = getSavedCartItems();
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      // Update Stock in Catalog
+      const catalog = getCatalogProducts();
+      cart.forEach(cartItem => {
+        // Find product across all categories
+        for (const cat in catalog) {
+          const product = catalog[cat].find(p => p.id === cartItem.id);
+          if (product) {
+            product.stock = Math.max(0, (product.stock || 0) - cartItem.quantity);
+          }
+        }
+      });
+
+      // Save updated catalog
+      saveCatalogProducts(catalog);
+      
+      // Clear Cart
+      localStorage.removeItem(cartStorageKey);
+      
+      // Success Message
+      alert("Thank you for your purchase! Your order has been placed successfully.");
+      window.location.href = 'index.html';
+    });
+
+    renderCheckoutSummary();
+  </script>
+</body>
+</html>

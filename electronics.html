@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmberNest Store | Electronics</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-nav">
+        <button type="button" class="menu-btn" aria-label="Open menu">&#9776;</button>
+        <a href="index.html" class="brand-lockup header-brand">
+          <div class="logo-mark" aria-hidden="true">AN</div>
+          <div class="brand-text compact-brand">
+            <h1>AmberNest</h1>
+          </div>
+        </a>
+        <div class="search-shell nav-search" aria-label="Store search">
+          <span class="search-dot" aria-hidden="true"></span>
+          <input type="text" placeholder="Search for products or categories">
+        </div>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <div class="nav-dropdown">
+            <a href="index.html#featured-products-section" class="nav-dropdown-trigger">Trending</a>
+            <div class="nav-dropdown-menu">
+              <a href="index.html#featured-products-section">All Trending</a>
+              <a href="index.html?featured=electronics#featured-products-section">Electronics</a>
+              <a href="index.html?featured=fashion#featured-products-section">Fashion</a>
+              <a href="index.html?featured=home-living#featured-products-section">Home &amp; Living</a>
+              <a href="index.html?featured=groceries#featured-products-section">Groceries</a>
+              <a href="index.html?featured=beauty#featured-products-section">Beauty</a>
+              <a href="index.html?featured=sports#featured-products-section">Sports</a>
+              <a href="index.html?featured=books#featured-products-section">Books</a>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <a href="index.html#market-categories" class="nav-dropdown-trigger">Browse All</a>
+            <div class="nav-dropdown-menu">
+              <a href="index.html#market-categories">All Categories</a>
+              <a href="electronics.html">Electronics</a>
+              <a href="fashion.html">Fashion</a>
+              <a href="home-living.html">Home &amp; Living</a>
+              <a href="groceries.html">Groceries</a>
+              <a href="beauty.html">Beauty</a>
+              <a href="sports.html">Sports</a>
+              <a href="books.html">Books</a>
+            </div>
+          </div>
+        </nav>
+        <button type="button" class="cart-badge cart-trigger" id="open-cart-btn">
+          Cart
+          <strong id="header-cart-count">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <span class="eyebrow">Electronics</span>
+      <h2>Latest devices for work, play and everyday life.</h2>
+      <p>Browse phones, audio accessories and smart gadgets in a clean category page with a simple marketplace-style header.</p>
+    </section>
+
+    <section class="products-section" id="electronics">
+      <h2>Electronics Collection</h2>
+      <div class="product-grid" id="category-products" data-category="electronics"></div>
+    </section>
+
+  </main>
+
+  <div class="cart-modal hidden" id="cart-modal">
+    <div class="cart-dialog">
+      <div class="cart-dialog-header">
+        <div class="cart-brand">
+          <div class="logo-mark small-logo" aria-hidden="true">AN</div>
+          <div>
+            <span class="brand-kicker">AmberNest Cart</span>
+            <h2>Your Shopping Bag</h2>
+          </div>
+        </div>
+        <button type="button" class="cart-close-btn" id="close-cart-btn" aria-label="Close cart">x</button>
+      </div>
+      <div class="cart-dialog-body">
+        <p id="selected-product">Selected Product: None</p>
+        <p id="cart-count">Total Items: 0</p>
+        <ul class="cart-items" id="cart-items">
+          <li>No items added yet.</li>
+        </ul>
+      </div>
+      <div class="cart-checkout-box">
+        <p id="cart-total">Estimated Total: $0</p>
+        <button type="button" class="header-action-btn primary-btn" id="checkout-btn">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-mark footer-logo" aria-hidden="true">AN</div>
+          <div>
+            <h3>AmberNest Store</h3>
+            <p>Technology picks designed for daily convenience, entertainment and smart productivity.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="fashion.html">Fashion</a>
+        <a href="home-living.html">Home &amp; Living</a>
+        <a href="groceries.html">Groceries</a>
+        <a href="beauty.html">Beauty</a>
+        <a href="sports.html">Sports</a>
+        <a href="books.html">Books</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div>
+        <h4>Electronics Focus</h4>
+        <p>Phones, laptops, smart accessories and audio essentials in one focused page.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

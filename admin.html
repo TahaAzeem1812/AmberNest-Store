@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmberNest Store | Admin Panel</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-nav">
+        <button type="button" class="menu-btn" aria-label="Open menu">&#9776;</button>
+        <a href="index.html" class="brand-lockup header-brand">
+          <div class="logo-mark" aria-hidden="true">AN</div>
+          <div class="brand-text compact-brand">
+            <h1>AmberNest</h1>
+          </div>
+        </a>
+        <div class="search-shell nav-search" aria-label="Store search">
+          <span class="search-dot" aria-hidden="true"></span>
+          <input type="text" placeholder="Search for products or categories">
+        </div>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <div class="nav-dropdown">
+            <a href="index.html#featured-products-section" class="nav-dropdown-trigger">Trending</a>
+            <div class="nav-dropdown-menu">
+              <a href="index.html#featured-products-section">All Trending</a>
+              <a href="index.html?featured=electronics#featured-products-section">Electronics</a>
+              <a href="index.html?featured=fashion#featured-products-section">Fashion</a>
+              <a href="index.html?featured=home-living#featured-products-section">Home &amp; Living</a>
+              <a href="index.html?featured=groceries#featured-products-section">Groceries</a>
+              <a href="index.html?featured=beauty#featured-products-section">Beauty</a>
+              <a href="index.html?featured=sports#featured-products-section">Sports</a>
+              <a href="index.html?featured=books#featured-products-section">Books</a>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <a href="index.html#market-categories" class="nav-dropdown-trigger">Browse All</a>
+            <div class="nav-dropdown-menu">
+              <a href="index.html#market-categories">All Categories</a>
+              <a href="electronics.html">Electronics</a>
+              <a href="fashion.html">Fashion</a>
+              <a href="home-living.html">Home &amp; Living</a>
+              <a href="groceries.html">Groceries</a>
+              <a href="beauty.html">Beauty</a>
+              <a href="sports.html">Sports</a>
+              <a href="books.html">Books</a>
+            </div>
+          </div>
+        </nav>
+        <button type="button" class="cart-badge cart-trigger" id="open-cart-btn">
+          Cart
+          <strong id="header-cart-count">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="admin-login-panel" id="admin-login-panel">
+      <div class="admin-login-card">
+        <div class="admin-login-head">
+          <div class="logo-mark footer-logo" aria-hidden="true">AN</div>
+          <div>
+            <span class="eyebrow">Restricted Access</span>
+            <h2>Admin Login</h2>
+          </div>
+        </div>
+        <form id="admin-login-form" class="admin-login-form">
+          <label for="admin-login-username">Username</label>
+          <input type="text" id="admin-login-username" placeholder="Enter username" autocomplete="username" required>
+
+          <label for="admin-login-password">Password</label>
+          <input type="password" id="admin-login-password" placeholder="Enter password" autocomplete="current-password" required>
+
+          <button type="submit" class="header-action-btn primary-btn">Unlock Admin</button>
+        </form>
+        <p class="admin-note" id="admin-login-message">Use the default username <strong>admin</strong> and password <strong>admin</strong>.</p>
+      </div>
+    </section>
+
+    <section class="admin-layout hidden-admin-layout" id="admin-tools">
+      <section class="admin-panel standalone-panel">
+        <div class="admin-panel-header">
+          <div>
+            <span class="eyebrow">Add Product</span>
+            <h2>Store Manager</h2>
+          </div>
+        </div>
+        <form id="admin-form" class="admin-form">
+          <input type="hidden" id="admin-edit-id">
+
+          <label for="admin-category">Category</label>
+          <select id="admin-category" required>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="home-living">Home &amp; Living</option>
+            <option value="groceries">Groceries</option>
+            <option value="beauty">Beauty</option>
+            <option value="sports">Sports</option>
+            <option value="books">Books</option>
+          </select>
+
+          <label for="admin-name">Product Name</label>
+          <input type="text" id="admin-name" placeholder="Enter product name" required>
+
+          <label for="admin-price">Price ($)</label>
+          <input type="number" id="admin-price" placeholder="0.00" step="0.01" required>
+
+          <label for="admin-stock">Stock Quantity</label>
+          <input type="number" id="admin-stock" placeholder="10" min="0" required>
+
+          <label for="admin-description">Description</label>
+          <textarea id="admin-description" placeholder="Enter product description" rows="3" required></textarea>
+
+          <label for="admin-image">Image URL</label>
+          <input type="url" id="admin-image" placeholder="https://example.com/product.jpg" required>
+
+          <label for="admin-rating">Product Rating (1-5)</label>
+          <input type="number" id="admin-rating" placeholder="4.5" min="1" max="5" step="0.1" required>
+
+          <div class="admin-form-actions">
+            <button type="submit" class="header-action-btn primary-btn" id="admin-submit-btn">Add Product to Store</button>
+            <button type="button" class="header-action-btn secondary-btn hidden-btn" id="admin-cancel-btn">Cancel Edit</button>
+          </div>
+        </form>
+        <p class="admin-note" id="admin-message">Only the admin page can add, update, or delete products for this browser session.</p>
+      </section>
+
+      <section class="products-section admin-preview-panel">
+        <div class="admin-preview-head">
+          <div>
+            <span class="eyebrow">Saved Products</span>
+            <h2>Manage Catalog</h2>
+          </div>
+          <div class="stat-pill compact-pill">
+            <span>Total Products</span>
+            <strong id="admin-total-added">0 Products</strong>
+          </div>
+        </div>
+        <div class="admin-products-list" id="admin-products-list">
+          <p class="empty-admin-state">No admin-added products yet. Use the form to create your first one.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="cart-modal hidden" id="cart-modal">
+    <div class="cart-dialog">
+      <div class="cart-dialog-header">
+        <div class="cart-brand">
+          <div class="logo-mark small-logo" aria-hidden="true">AN</div>
+          <div>
+            <span class="brand-kicker">AmberNest Cart</span>
+            <h2>Your Shopping Bag</h2>
+          </div>
+        </div>
+        <button type="button" class="cart-close-btn" id="close-cart-btn" aria-label="Close cart">x</button>
+      </div>
+      <div class="cart-dialog-body">
+        <p id="selected-product">Selected Product: None</p>
+        <p id="cart-count">Total Items: 0</p>
+        <ul class="cart-items" id="cart-items">
+          <li>No items added yet.</li>
+        </ul>
+      </div>
+      <div class="cart-checkout-box">
+        <p id="cart-total">Estimated Total: $0</p>
+        <a href="checkout.html" class="header-action-btn primary-btn" id="checkout-btn" style="text-align: center; text-decoration: none; display: block;">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-mark footer-logo" aria-hidden="true">AN</div>
+          <div>
+            <h3>AmberNest Admin</h3>
+            <p>One place to manage products and keep the storefront updated without editing code.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Store Home</a>
+        <a href="electronics.html">Electronics</a>
+        <a href="fashion.html">Fashion</a>
+        <a href="home-living.html">Home &amp; Living</a>
+        <a href="groceries.html">Groceries</a>
+        <a href="beauty.html">Beauty</a>
+        <a href="sports.html">Sports</a>
+        <a href="books.html">Books</a>
+      </div>
+      <div>
+        <h4>How It Works</h4>
+        <p>Products are stored with browser local storage, so your additions appear instantly across this site in the same browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

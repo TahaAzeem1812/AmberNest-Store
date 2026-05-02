@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmberNest Store</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-nav">
+        <button type="button" class="menu-btn" aria-label="Open menu">&#9776;</button>
+        <a href="index.html" class="brand-lockup header-brand">
+          <div class="logo-mark" aria-hidden="true">AN</div>
+          <div class="brand-text compact-brand">
+            <h1>AmberNest</h1>
+          </div>
+        </a>
+        <div class="search-shell nav-search" aria-label="Store search">
+          <span class="search-dot" aria-hidden="true"></span>
+          <input type="text" placeholder="Search for products or categories">
+        </div>
+        <nav class="main-nav">
+          <a href="index.html" class="active">Home</a>
+          <div class="nav-dropdown">
+            <a href="index.html#featured-products-section" class="nav-dropdown-trigger">Trending</a>
+            <div class="nav-dropdown-menu">
+              <a href="index.html#featured-products-section">All Trending</a>
+              <a href="index.html?featured=electronics#featured-products-section">Electronics</a>
+              <a href="index.html?featured=fashion#featured-products-section">Fashion</a>
+              <a href="index.html?featured=home-living#featured-products-section">Home &amp; Living</a>
+              <a href="index.html?featured=groceries#featured-products-section">Groceries</a>
+              <a href="index.html?featured=beauty#featured-products-section">Beauty</a>
+              <a href="index.html?featured=sports#featured-products-section">Sports</a>
+              <a href="index.html?featured=books#featured-products-section">Books</a>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <a href="index.html#market-categories" class="nav-dropdown-trigger">Browse All</a>
+            <div class="nav-dropdown-menu">
+              <a href="index.html#market-categories">All Categories</a>
+              <a href="electronics.html">Electronics</a>
+              <a href="fashion.html">Fashion</a>
+              <a href="home-living.html">Home &amp; Living</a>
+              <a href="groceries.html">Groceries</a>
+              <a href="beauty.html">Beauty</a>
+              <a href="sports.html">Sports</a>
+              <a href="books.html">Books</a>
+            </div>
+          </div>
+        </nav>
+        <button type="button" class="cart-badge cart-trigger" id="open-cart-btn">
+          Cart
+          <strong id="header-cart-count">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-panel">
+      <div class="hero-text">
+        <span class="eyebrow">Trusted Marketplace</span>
+        <h2>Shop everyday essentials in one organized and reliable storefront.</h2>
+        <p>Browse products faster, explore top categories, and enjoy a cleaner experience designed to feel familiar and easy to trust.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card hero-card-one">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80" alt="Smartphone and tech product display">
+        </div>
+        <div class="hero-card hero-card-two">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Fashion products arranged for shopping">
+        </div>
+        <div class="hero-card hero-card-three">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80" alt="Fresh groceries in a shopping basket">
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <div class="feature-box">
+        <h3>Premium Picks</h3>
+        <p>Handpicked products from every department.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Fast Selection</h3>
+        <p>Tabs let users jump straight to the category they want.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Animated Shopping</h3>
+        <p>Subtle motion and layered sections make the storefront feel more alive.</p>
+      </div>
+    </section>
+
+    <section class="products-section" id="market-categories">
+      <h2>Shop by Category</h2>
+      <div class="product-grid category-scroll-grid">
+        <article class="product-card category-card">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="Electronics category">
+          <div class="category-card-copy">
+            <h3>Electronics</h3>
+            <p class="price">Phones, accessories and smart gadgets</p>
+            <a href="electronics.html" class="category-link">Open Electronics</a>
+          </div>
+        </article>
+
+        <article class="product-card category-card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80" alt="Fashion category">
+          <div class="category-card-copy">
+            <h3>Fashion</h3>
+            <p class="price">Clothing, shoes and style essentials</p>
+            <a href="fashion.html" class="category-link">Open Fashion</a>
+          </div>
+        </article>
+
+        <article class="product-card category-card">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=80" alt="Home and living category">
+          <div class="category-card-copy">
+            <h3>Home &amp; Living</h3>
+            <p class="price">Furniture, lighting and comfort picks</p>
+            <a href="home-living.html" class="category-link">Open Home &amp; Living</a>
+          </div>
+        </article>
+
+        <article class="product-card category-card">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80" alt="Groceries category">
+          <div class="category-card-copy">
+            <h3>Groceries</h3>
+            <p class="price">Fresh produce and everyday food items</p>
+            <a href="groceries.html" class="category-link">Open Groceries</a>
+          </div>
+        </article>
+
+        <article class="product-card category-card">
+          <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=500&q=80" alt="Beauty category">
+          <div class="category-card-copy">
+            <h3>Beauty</h3>
+            <p class="price">Skincare, makeup and self-care essentials</p>
+            <a href="beauty.html" class="category-link">Open Beauty</a>
+          </div>
+        </article>
+
+        <article class="product-card category-card">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80" alt="Sports category">
+          <div class="category-card-copy">
+            <h3>Sports</h3>
+            <p class="price">Fitness gear, training kits and active essentials</p>
+            <a href="sports.html" class="category-link">Open Sports</a>
+          </div>
+        </article>
+
+        <article class="product-card category-card">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=80" alt="Books category">
+          <div class="category-card-copy">
+            <h3>Books</h3>
+            <p class="price">Business, design, coding and lifestyle reading</p>
+            <a href="books.html" class="category-link">Open Books</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="products-section" id="featured-products-section">
+      <h2>Featured Products</h2>
+      <div class="product-grid" id="featured-products"></div>
+    </section>
+
+  </main>
+
+  <div class="cart-modal hidden" id="cart-modal">
+    <div class="cart-dialog">
+      <div class="cart-dialog-header">
+        <div class="cart-brand">
+          <div class="logo-mark small-logo" aria-hidden="true">AN</div>
+          <div>
+            <span class="brand-kicker">AmberNest Cart</span>
+            <h2>Your Shopping Bag</h2>
+          </div>
+        </div>
+        <button type="button" class="cart-close-btn" id="close-cart-btn" aria-label="Close cart">x</button>
+      </div>
+      <div class="cart-dialog-body">
+        <p id="selected-product">Selected Product: None</p>
+        <p id="cart-count">Total Items: 0</p>
+        <ul class="cart-items" id="cart-items">
+          <li>No items added yet.</li>
+        </ul>
+      </div>
+      <div class="cart-checkout-box">
+        <p id="cart-total">Estimated Total: $0</p>
+        <a href="checkout.html" class="header-action-btn primary-btn" id="checkout-btn" style="text-align: center; text-decoration: none; display: block;">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-mark footer-logo" aria-hidden="true">AN</div>
+          <div>
+            <h3>AmberNest Store</h3>
+            <p>Modern shopping for electronics, fashion, home styling and fresh daily essentials.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="electronics.html">Electronics</a>
+        <a href="fashion.html">Fashion</a>
+        <a href="home-living.html">Home &amp; Living</a>
+        <a href="groceries.html">Groceries</a>
+        <a href="beauty.html">Beauty</a>
+        <a href="sports.html">Sports</a>
+        <a href="books.html">Books</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div>
+        <h4>Store Promise</h4>
+        <p>Clean design, easy browsing and simple cart interaction for every product page.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
